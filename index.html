@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blank Space</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: #eaeaea;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    h1 {
+      font-weight: normal;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      opacity: 0.8;
+      line-height: 1.5;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      margin-top: 20px;
+      padding: 12px;
+      background: #1c1c1c;
+      color: #fff;
+      border: 1px solid #333;
+      resize: none;
+      font-size: 14px;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #555;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 22px;
+      background: #ffffff;
+      color: #000;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-size: 0.9em;
+      opacity: 0.7;
+      display: none;
+    }
+
+    .note {
+      margin-top: 35px;
+      font-size: 0.85em;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>BLANK SPACE</h1>
+
+    <p>
+      This is a shared space.<br>
+      Write anything. Or nothing.<br>
+      No names. No rules.
+    </p>
+
+    <textarea id="thought" placeholder="Type whatever you feel like..."></textarea>
+    <br>
+    <button onclick="leaveIt()">Leave it here</button>
+
+    <div class="message" id="savedMessage">
+      It’s been left here.
+    </div>
+
+    <div class="note">
+      You don’t owe this space anything.
+    </div>
+  </div>
+
+  <script>
+    function leaveIt() {
+      const text = document.getElementById("thought").value.trim();
+      if (text === "") return;
+
+      let entries = JSON.parse(localStorage.getItem("blankSpace")) || [];
+      entries.push({
+        text: text,
+        time: new Date().toISOString()
+      });
+
+      localStorage.setItem("blankSpace", JSON.stringify(entries));
+
+      document.getElementById("thought").value = "";
+      document.getElementById("savedMessage").style.display = "block";
+
+      setTimeout(() => {
+        document.getElementById("savedMessage").style.display = "none";
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
